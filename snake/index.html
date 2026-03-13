@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snake – PixiJS</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background: #050a05;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Courier New', monospace;
+        color: #0f0;
+      }
+      #game-container canvas { display: block; }
+      #ui {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 48px;
+        font-size: 18px;
+        letter-spacing: 2px;
+        text-shadow: 0 0 8px #0f0;
+        pointer-events: none;
+        z-index: 10;
+      }
+      #overlay {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: rgba(0,0,0,0.80);
+        z-index: 20;
+      }
+      #overlay h1 { font-size: 52px; color: #0f0; text-shadow: 0 0 24px #0f0; }
+      #overlay p  { font-size: 18px; color: #8f8; }
+      #overlay button {
+        margin-top: 12px;
+        padding: 12px 36px;
+        font-size: 20px;
+        font-family: inherit;
+        background: transparent;
+        border: 2px solid #0f0;
+        color: #0f0;
+        cursor: pointer;
+        letter-spacing: 2px;
+        text-shadow: 0 0 8px #0f0;
+        box-shadow: 0 0 12px #0f04;
+        transition: background 0.2s;
+      }
+      #overlay button:hover { background: #0f02; }
+    </style>
+  </head>
+  <body>
+    <div id="ui">
+      <span>SCORE: <b id="score">0</b></span>
+      <span>HIGH: <b id="high">0</b></span>
+    </div>
+    <div id="game-container"></div>
+    <div id="overlay">
+      <h1>SNAKE</h1>
+      <p>ARROW KEYS / WASD to move</p>
+      <button id="start-btn">START</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

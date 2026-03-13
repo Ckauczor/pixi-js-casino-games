@@ -1,0 +1,14 @@
+{
+  "name": "pixi-arcade",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n \"dashboard,asteroids,snake,breakout,pong,slots,wheel,scratch\" -c \"cyan,blue,green,yellow,white,magenta,purple,greenBright\" \"npm run dev --prefix dashboard\" \"npm run dev --prefix asteroid-shooter\" \"npm run dev --prefix snake\" \"npm run dev --prefix breakout\" \"npm run dev --prefix pong\" \"npm run dev --prefix slot-machine\" \"npm run dev --prefix lucky-wheel\" \"npm run dev --prefix scratch-card\"",
+    "install:all": "npm install --prefix dashboard && npm install --prefix asteroid-shooter && npm install --prefix snake && npm install --prefix breakout && npm install --prefix pong && npm install --prefix slot-machine && npm install --prefix lucky-wheel && npm install --prefix scratch-card"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
+

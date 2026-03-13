@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixiJS Game Dashboard</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        background: #000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        overflow: hidden;
+        font-family: 'Press Start 2P', 'Courier New', monospace;
+        color: #fff;
+        user-select: none;
+      }
+
+      #pixi-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+      }
+
+      #pixi-bg canvas { display: block; width: 100% !important; height: 100% !important; }
+
+      #ui {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 48px;
+        padding: 32px 16px;
+      }
+
+      header {
+        text-align: center;
+      }
+
+      header h1 {
+        font-size: clamp(18px, 3vw, 38px);
+        letter-spacing: 6px;
+        color: #fff;
+        text-shadow:
+          0 0 10px #fff,
+          0 0 30px #88f,
+          0 0 60px #44f;
+        animation: hue-shift 6s linear infinite;
+      }
+
+      header p {
+        margin-top: 14px;
+        font-size: 9px;
+        letter-spacing: 3px;
+        color: #666;
+      }
+
+      @keyframes hue-shift {
+        0%   { filter: hue-rotate(0deg); }
+        100% { filter: hue-rotate(360deg); }
+      }
+
+      /* Grid of game cards */
+      #cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+
+      @media (min-width: 960px) {
+        #cards { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      @media (max-width: 600px) {
+        #cards { grid-template-columns: 1fr; }
+      }
+
+      .card {
+        position: relative;
+        width: 280px;
+        padding: 28px 24px 24px;
+        border: 2px solid var(--color);
+        border-radius: 4px;
+        background: rgba(0,0,0,0.72);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+        box-shadow: 0 0 14px var(--color-dim);
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 0 36px var(--color), 0 0 8px var(--color);
+        background: rgba(10,10,24,0.9);
+      }
+
+      .card-icon {
+        font-size: 36px;
+        line-height: 1;
+      }
+
+      .card-title {
+        font-size: 14px;
+        letter-spacing: 3px;
+        color: var(--color);
+        text-shadow: 0 0 12px var(--color);
+      }
+
+      .card-desc {
+        font-size: 7px;
+        line-height: 1.9;
+        color: #999;
+        letter-spacing: 1px;
+      }
+
+      .card-controls {
+        font-size: 6.5px;
+        color: #555;
+        letter-spacing: 1px;
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid #1a1a1a;
+      }
+
+      .card-badge {
+        position: absolute;
+        top: -10px;
+        right: 14px;
+        background: var(--color);
+        color: #000;
+        font-size: 6px;
+        padding: 3px 8px;
+        letter-spacing: 1px;
+        border-radius: 2px;
+      }
+
+      .card-port {
+        position: absolute;
+        bottom: 10px;
+        right: 14px;
+        font-size: 6px;
+        color: #333;
+        letter-spacing: 1px;
+      }
+
+      footer {
+        font-size: 7px;
+        color: #333;
+        letter-spacing: 2px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="pixi-bg"></div>
+
+    <div id="ui">
+      <header>
+        <h1>⬡ PIXI ARCADE ⬡</h1>
+        <p>SELECT A GAME TO PLAY</p>
+      </header>
+
+      <div id="cards">
+        <a class="card" href="http://localhost:3000" target="_blank"
+           style="--color:#00ffff; --color-dim:#00ffff33">
+          <span class="card-badge">CLASSIC</span>
+          <div class="card-icon">☄</div>
+          <div class="card-title">ASTEROID SHOOTER</div>
+          <div class="card-desc">
+            Destroy incoming asteroids<br>
+            before they destroy you.<br>
+            Asteroids split on impact!
+          </div>
+          <div class="card-controls">← → ROTATE &nbsp;|&nbsp; ↑ THRUST &nbsp;|&nbsp; SPACE SHOOT</div>
+          <div class="card-port">:3000</div>
+        </a>
+
+        <a class="card" href="http://localhost:3001" target="_blank"
+           style="--color:#00ff44; --color-dim:#00ff4433">
+          <span class="card-badge">ARCADE</span>
+          <div class="card-icon">🐍</div>
+          <div class="card-title">SNAKE</div>
+          <div class="card-desc">
+            Eat apples, grow longer.<br>
+            Don't bite your own tail!<br>
+            Speed increases over time.
+          </div>
+          <div class="card-controls">WASD / ARROWS — NAVIGATE</div>
+          <div class="card-port">:3001</div>
+        </a>
+
+        <a class="card" href="http://localhost:3002" target="_blank"
+           style="--color:#ff6600; --color-dim:#ff660033">
+          <span class="card-badge">5 LEVELS</span>
+          <div class="card-icon">🧱</div>
+          <div class="card-title">BREAKOUT</div>
+          <div class="card-desc">
+            Smash all bricks to advance.<br>
+            Catch power-ups: wide paddle<br>
+            and multi-ball drops!
+          </div>
+          <div class="card-controls">MOUSE / ← → PADDLE &nbsp;|&nbsp; CLICK LAUNCH</div>
+          <div class="card-port">:3002</div>
+        </a>
+
+        <a class="card" href="http://localhost:3003" target="_blank"
+           style="--color:#ffffff; --color-dim:#ffffff22">
+          <span class="card-badge">VS AI</span>
+          <div class="card-icon">🏓</div>
+          <div class="card-title">PONG</div>
+          <div class="card-desc">
+            Classic paddle battle<br>
+            against a smart AI.<br>
+            First to 7 points wins.
+          </div>
+          <div class="card-controls">W / S or ↑ / ↓ — MOVE PADDLE</div>
+          <div class="card-port">:3003</div>
+        </a>
+      </div>
+
+      <div style="width:100%;text-align:center;font-size:8px;letter-spacing:3px;color:#555;margin-top:-20px">── CASINO GAMES ──</div>
+
+      <div id="casino-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
+        <a class="card" href="http://localhost:3005" target="_blank"
+           style="--color:#ffd700; --color-dim:#ffd70033">
+          <span class="card-badge">CASINO</span>
+          <div class="card-icon">🎰</div>
+          <div class="card-title">LUCKY SLOTS</div>
+          <div class="card-desc">
+            3-reel fruit machine.<br>
+            Weighted symbols, power<br>
+            pays up to ×100 your bet!
+          </div>
+          <div class="card-controls">CLICK SPIN &nbsp;|&nbsp; SPACE TO SPIN</div>
+          <div class="card-port">:3005</div>
+        </a>
+
+        <a class="card" href="http://localhost:3006" target="_blank"
+           style="--color:#cc88ff; --color-dim:#cc88ff33">
+          <span class="card-badge">CASINO</span>
+          <div class="card-icon">🎡</div>
+          <div class="card-title">LUCKY WHEEL</div>
+          <div class="card-desc">
+            Spin the prize wheel!<br>
+            12 segments with up to<br>
+            ×50 jackpot multiplier.
+          </div>
+          <div class="card-controls">CLICK SPIN &nbsp;|&nbsp; SPACE TO SPIN</div>
+          <div class="card-port">:3006</div>
+        </a>
+
+        <a class="card" href="http://localhost:3007" target="_blank"
+           style="--color:#00ffaa; --color-dim:#00ffaa33">
+          <span class="card-badge">CASINO</span>
+          <div class="card-icon">🃏</div>
+          <div class="card-title">SCRATCH CARD</div>
+          <div class="card-desc">
+            Scratch the foil to reveal<br>
+            3×3 symbols. Match 3 to<br>
+            win up to 500 credits!
+          </div>
+          <div class="card-controls">DRAG MOUSE TO SCRATCH</div>
+          <div class="card-port">:3007</div>
+        </a>
+      </div>
+
+      <footer>BUILT WITH PIXI.JS v8 + TYPESCRIPT &nbsp;·&nbsp; VITE</footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
